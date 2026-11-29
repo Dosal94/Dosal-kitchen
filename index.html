@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#18231d"><title>DOSAL KITCHEN — Cucina casalinga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="login" class="login-wrap">
+  <div class="login-card">
+    <div class="brand-mark">DK</div><p class="eyebrow">CUCINA CASALINGA</p>
+    <h1>DOSAL<br><em>KITCHEN</em></h1>
+    <p class="muted">Una cucina, tanti giudici. Entra con la password degli amici.</p>
+    <form id="login-form"><label for="password">Password di accesso</label><input id="password" type="password" autocomplete="current-password" placeholder="Inserisci la password" required><button class="btn primary full">Entra a tavola</button></form>
+    <p id="login-error" class="error" aria-live="polite"></p>
+  </div>
+</div>
+<div id="app" class="hidden">
+<header class="topbar"><a class="wordmark" href="#"><span class="mini-mark">DK</span>DOSAL KITCHEN</a><div class="top-actions"><span class="live-dot">●</span><span class="small">Tavolo degli amici</span><button id="logout" class="btn ghost small-btn">Esci</button></div></header>
+<main>
+<section class="hero"><div class="hero-copy"><p class="eyebrow light">FATTO IN CASA · GIUDICATO DA VOI</p><h1>Benvenuti a<br><em>DOSAL KITCHEN.</em></h1><p>Qui si cucina con passione. E si accettano critiche… possibilmente costruttive.</p><a href="#menu" class="btn light-btn">Scopri i piatti <span>↓</span></a></div><div class="hero-stamp"><span>FATTO</span><strong>♥</strong><span>IN CASA</span></div></section>
+<section class="stats"><div><strong id="dish-count">0</strong><span>Piatti in menu</span></div><div><strong id="review-count">0</strong><span>Recensioni</span></div><div><strong id="overall-rating">—</strong><span>Media generale</span></div></section>
+<section id="menu" class="section"><div class="section-head"><div><p class="eyebrow">IL NOSTRO MENU</p><h2>Assaggiati & giudicati</h2></div><p class="section-note">Scegli un piatto e lascia il tuo verdetto.</p></div><div id="dishes" class="dish-grid"></div><div id="empty-dishes" class="empty hidden">Il menu è ancora vuoto.<br>Lo chef deve mettersi ai fornelli!</div></section>
+<section class="section review-section"><div class="section-head"><div><p class="eyebrow">DITE LA VOSTRA</p><h2>Lascia una recensione</h2></div><p class="section-note">Le recensioni vengono pubblicate automaticamente.</p></div>
+<form id="review-form" class="review-form"><div class="field"><label for="reviewer">Il tuo nome</label><input id="reviewer" maxlength="40" placeholder="Es. Marco" required></div><div class="field"><label for="dish-select">Quale piatto hai assaggiato?</label><select id="dish-select" required><option value="">Seleziona un piatto</option></select></div><div class="field full-field"><label>Il tuo voto</label><div id="star-picker" class="star-picker" role="radiogroup" aria-label="Voto da una a cinque stelle"><button type="button" data-rating="1" aria-label="1 stella">★</button><button type="button" data-rating="2" aria-label="2 stelle">★</button><button type="button" data-rating="3" aria-label="3 stelle">★</button><button type="button" data-rating="4" aria-label="4 stelle">★</button><button type="button" data-rating="5" aria-label="5 stelle">★</button></div><span id="rating-label" class="hint">Seleziona da 1 a 5 stelle</span></div><div class="field full-field"><label for="comment">Commento</label><textarea id="comment" rows="4" maxlength="600" placeholder="Sincero, ma non troppo cattivo…"></textarea></div><button class="btn primary" type="submit">Pubblica recensione <span>→</span></button><p id="review-status" class="status" aria-live="polite"></p></form></section>
+<section class="section latest"><div class="section-head"><div><p class="eyebrow">PAROLA AGLI OSPITI</p><h2>Ultime recensioni</h2></div></div><div id="reviews" class="review-list"></div><div id="empty-reviews" class="empty hidden">Ancora nessuna recensione. Sarai tu il primo?</div></section>
+<section id="admin" class="section admin-section"><details><summary>Area dello chef <span>· gestione menu e recensioni</span></summary><div class="admin-content"><div id="chef-login"><p class="hint">Per gestire menu e recensioni, accedi come chef.</p><label for="chef-password">Password chef</label><input id="chef-password" type="password" placeholder="Password amministratore"><button id="chef-enter" class="btn primary" type="button">Sblocca area chef</button><p id="chef-error" class="error"></p></div><div id="chef-tools" class="hidden"><form id="dish-form" class="admin-form"><h3>Aggiungi un piatto</h3><div class="field"><label for="dish-name">Nome del piatto</label><input id="dish-name" maxlength="80" placeholder="Es. Lasagne della domenica" required></div><div class="field"><label for="dish-description">Descrizione (facoltativa)</label><input id="dish-description" maxlength="180" placeholder="Il segreto? Tanto amore."></div><div class="field"><label for="dish-image">Link foto (facoltativo)</label><input id="dish-image" type="url" placeholder="https://..."></div><button class="btn primary">Aggiungi al menu</button><p id="dish-status" class="status"></p></form><div><h3>Gestisci recensioni</h3><p class="hint">Puoi eliminare una recensione dalla lista qui sotto.</p><div id="admin-reviews"></div></div></div></div></details></section>
+</main><footer><span class="mini-mark">DK</span><p>DOSAL KITCHEN · Fatto in casa, senza prendersi troppo sul serio.</p><span>© <span id="year"></span></span></footer>
+</div><script src="/app.js"></script>
+</body></html>
